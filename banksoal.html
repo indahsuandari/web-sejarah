@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jejak Nusantara | Bank Soal</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <!-- Boxicons -->
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Quiz specific styles */
+        .quiz-container {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 25px;
+            border-radius: 15px;
+            margin: 20px 0;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .quiz-btn {
+            background: rgba(255,255,255,0.1);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.2);
+            padding: 10px 20px;
+            border-radius: 10px;
+            margin-right: 10px;
+            margin-top: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 16px;
+        }
+        
+        .quiz-btn:hover {
+            background: var(--primary);
+            color: var(--bg-dark);
+            transform: translateY(-2px);
+        }
+        
+        #hasil {
+            margin-top: 15px;
+            font-weight: bold;
+            font-size: 18px;
+            min-height: 25px;
+        }
+        
+        iframe {
+            border-radius: 15px;
+            border: 1px solid rgba(255,255,255,0.1);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background Animation Wrapper -->
+    <div class="bg-animation">
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+    </div>
+
+    <!-- NEW NAVBAR -->
+    <nav class="navbar glass">
+        <div class="logo">
+            <img src="Logo-Undiksha.png" alt="Logo Undiksha" class="logo-img">
+            <span class="logo-text">Jejak Nusantara</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html"><i class='bx bx-home-alt'></i> Beranda</a></li>
+            <li><a href="materi.html"><i class='bx bx-book-open'></i> Materi</a></li>
+            <li><a href="banksoal.html" class="active"><i class='bx bx-task'></i> Bank Soal</a></li>
+            <li><a href="wiki.html"><i class='bx bx-search-alt'></i> Wiki</a></li>
+            <li><a href="kelas.html"><i class='bx bx-chalkboard'></i> Kelas Maya</a></li>
+            <li><a href="profil.html" class="profil-link"><i class='bx bx-user-circle'></i> Profil</a></li>
+        </ul>
+        <div class="menu-toggle">
+            <i class='bx bx-menu'></i>
+        </div>
+    </nav>
+
+    <section class="content">
+
+        <h1><i class='bx bx-joystick'></i> Bank Soal & Quiz</h1>
+
+        <div class="quiz-container">
+            <h2>Kuis Singkat</h2>
+            <p>Kerajaan Hindu tertua di Indonesia adalah?</p>
+            
+            <button class="quiz-btn" onclick="cek(1)">Kutai</button>
+            <button class="quiz-btn" onclick="cek(0)">Majapahit</button>
+            
+            <p id="hasil"></p>
+        </div>
+
+        <hr style="border-color: rgba(255,255,255,0.1); margin: 40px 0;">
+
+        <h2>🎮 Quiz Interaktif (Educaplay)</h2>
+        
+        <iframe 
+            src="https://www.educaplay.com/game/28678902-jejak_hindu_buddha_islam_di_nusantara.html" 
+            width="100%" 
+            height="500" 
+            allowfullscreen>
+        </iframe>
+
+    </section>
+
+    <!-- SCRIPT -->
+    <script>
+        const menuToggle = document.querySelector('.menu-toggle');
+        const navLinks = document.querySelector('.nav-links');
+        
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        function cek(x){
+            const hasil = document.getElementById("hasil");
+            if(x) {
+                hasil.innerHTML = "<span style='color: #2ecc71;'><i class='bx bx-check-circle'></i> Jawaban Anda Benar!</span>";
+            } else {
+                hasil.innerHTML = "<span style='color: #e74c3c;'><i class='bx bx-x-circle'></i> Jawaban Anda Salah, Coba Lagi!</span>";
+            }
+        }
+    </script>
+
+</body>
+</html>

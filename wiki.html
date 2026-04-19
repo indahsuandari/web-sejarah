@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jejak Nusantara | Wiki</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <!-- Boxicons -->
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Background Animation Wrapper -->
+    <div class="bg-animation">
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+    </div>
+
+    <!-- NEW NAVBAR -->
+    <nav class="navbar glass">
+        <div class="logo">
+            <img src="Logo-Undiksha.png" alt="Logo Undiksha" class="logo-img">
+            <span class="logo-text">Jejak Nusantara</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html"><i class='bx bx-home-alt'></i> Beranda</a></li>
+            <li><a href="materi.html"><i class='bx bx-book-open'></i> Materi</a></li>
+            <li><a href="banksoal.html"><i class='bx bx-task'></i> Bank Soal</a></li>
+            <li><a href="wiki.html" class="active"><i class='bx bx-search-alt'></i> Wiki</a></li>
+            <li><a href="kelas.html"><i class='bx bx-chalkboard'></i> Kelas Maya</a></li>
+            <li><a href="profil.html" class="profil-link"><i class='bx bx-user-circle'></i> Profil</a></li>
+        </ul>
+        <div class="menu-toggle">
+            <i class='bx bx-menu'></i>
+        </div>
+    </nav>
+
+    <section class="content" style="text-align: center; padding: 100px 40px;">
+        <i class='bx bx-library' style="font-size: 80px; color: var(--primary); margin-bottom: 20px;"></i>
+        <h1 style="border: none;">Segera Hadir</h1>
+        <p style="font-size: 1.2rem; color: var(--text-muted);">Halaman Wiki (Glosarium Sejarah) masih dalam tahap pengembangan. Silakan kembali lagi nanti!</p>
+        <button class="btn btn-primary" style="margin: 30px auto 0;" onclick="location.href='index.html'">
+            <i class='bx bx-home'></i> Kembali ke Beranda
+        </button>
+    </section>
+
+    <!-- SCRIPT NAVBAR -->
+    <script>
+        const menuToggle = document.querySelector('.menu-toggle');
+        const navLinks = document.querySelector('.nav-links');
+        
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+    </script>
+
+</body>
+</html>
