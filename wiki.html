@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jejak Nusantara | Wiki</title>
+    <title>Jejak Nusantara | Wiki & Jurnal</title>
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -11,6 +11,131 @@
     <!-- Boxicons -->
     <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
     <link rel="stylesheet" href="style.css">
+    <style>
+        .wiki-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .search-box {
+            max-width: 500px;
+            margin: 0 auto 40px;
+            display: flex;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 30px;
+            padding: 5px 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            align-items: center;
+        }
+
+        .search-box i {
+            color: var(--text-muted);
+            font-size: 20px;
+        }
+
+        .search-box input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            padding: 12px 15px;
+            color: white;
+            font-size: 16px;
+            outline: none;
+        }
+
+        .search-box input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .journal-card {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 25px;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        .journal-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: 0 10px 30px rgba(241, 196, 15, 0.2);
+        }
+
+        .journal-tag {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 12px;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+
+        .tag-hindu { background: rgba(231, 76, 60, 0.2); color: #e74c3c; }
+        .tag-buddha { background: rgba(241, 196, 15, 0.2); color: #f1c40f; }
+        .tag-islam { background: rgba(46, 204, 113, 0.2); color: #2ecc71; }
+        .tag-umum { background: rgba(52, 152, 219, 0.2); color: #3498db; }
+
+        .journal-source {
+            font-size: 13px;
+            color: var(--secondary);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .journal-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: white;
+            line-height: 1.4;
+        }
+
+        .journal-desc {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            margin-bottom: 25px;
+        }
+
+        .journal-btn {
+            align-self: flex-start;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            text-decoration: none;
+            padding: 8px 15px;
+            border-radius: 10px;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .journal-btn:hover {
+            background: var(--primary);
+            color: var(--bg-dark);
+            border-color: var(--primary);
+        }
+        
+        /* Empty state for search */
+        .no-results {
+            display: none;
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 40px;
+            color: var(--text-muted);
+        }
+    </style>
 </head>
 <body>
 
@@ -20,7 +145,7 @@
         <div class="glow-orb orb-2"></div>
     </div>
 
-    <!-- NEW NAVBAR -->
+    <!-- NAVBAR -->
     <nav class="navbar glass">
         <div class="logo">
             <img src="Logo-Undiksha.png" alt="Logo Undiksha" class="logo-img">
@@ -39,22 +164,118 @@
         </div>
     </nav>
 
-    <section class="content" style="text-align: center; padding: 100px 40px;">
-        <i class='bx bx-library' style="font-size: 80px; color: var(--primary); margin-bottom: 20px;"></i>
-        <h1 style="border: none;">Segera Hadir</h1>
-        <p style="font-size: 1.2rem; color: var(--text-muted);">Halaman Wiki (Glosarium Sejarah) masih dalam tahap pengembangan. Silakan kembali lagi nanti!</p>
-        <button class="btn btn-primary" style="margin: 30px auto 0;" onclick="location.href='index.html'">
-            <i class='bx bx-home'></i> Kembali ke Beranda
-        </button>
+    <!-- CONTENT -->
+    <section class="content" style="max-width: 1100px;">
+        
+        <div class="wiki-header">
+            <h1 style="border: none; margin-bottom: 10px;"><i class='bx bx-library'></i> Wiki & Jurnal Sejarah</h1>
+            <p style="color: var(--text-muted);">Kumpulan artikel, jurnal akademik, dan referensi terpercaya mengenai sejarah peradaban di Nusantara.</p>
+        </div>
+
+        <div class="search-box">
+            <i class='bx bx-search'></i>
+            <input type="text" id="searchInput" placeholder="Cari judul artikel atau kata kunci...">
+        </div>
+
+        <div class="cards-grid" id="journalGrid">
+            
+            <!-- Item 1 -->
+            <div class="journal-card" data-title="Jalur Rempah dan Masuknya Agama Hindu-Buddha">
+                <span class="journal-tag tag-hindu">Hindu-Buddha</span>
+                <div>
+                    <div class="journal-source"><i class='bx bxs-institution'></i> Jurnal Sejarah Nusantara</div>
+                    <h3 class="journal-title">Peran Jalur Rempah dalam Akulturasi Budaya India di Nusantara</h3>
+                    <p class="journal-desc">Artikel ini membahas bagaimana perdagangan internasional pada abad ke-1 hingga abad ke-5 memfasilitasi masuknya pengaruh Hindu dan Buddha tanpa melalui jalur penaklukan militer.</p>
+                </div>
+                <a href="https://scholar.google.co.id/scholar?q=sejarah+masuknya+hindu+buddha+nusantara" target="_blank" class="journal-btn">
+                    Baca Artikel <i class='bx bx-link-external'></i>
+                </a>
+            </div>
+
+            <!-- Item 2 -->
+            <div class="journal-card" data-title="Wali Songo dan Pendekatan Kultural Islam">
+                <span class="journal-tag tag-islam">Islam</span>
+                <div>
+                    <div class="journal-source"><i class='bx bxs-book-bookmark'></i> Jurnal Studi Islam</div>
+                    <h3 class="journal-title">Strategi Dakwah Wali Songo Melalui Seni dan Budaya di Tanah Jawa</h3>
+                    <p class="journal-desc">Menganalisis penggunaan medium wayang kulit, gamelan, dan tembang mocopat oleh Sunan Kalijaga dalam memperkenalkan ajaran Islam yang ramah terhadap kearifan lokal.</p>
+                </div>
+                <a href="https://scholar.google.co.id/scholar?q=jurnal+wali+songo+dakwah+budaya" target="_blank" class="journal-btn">
+                    Baca Artikel <i class='bx bx-link-external'></i>
+                </a>
+            </div>
+
+            <!-- Item 3 -->
+            <div class="journal-card" data-title="Arsitektur Akulturasi Masjid Agung Demak">
+                <span class="journal-tag tag-umum">Akulturasi</span>
+                <div>
+                    <div class="journal-source"><i class='bx bxs-buildings'></i> Jurnal Arsitektur Indonesia</div>
+                    <h3 class="journal-title">Jejak Arsitektur Majapahit pada Struktur Atap Masjid Agung Demak</h3>
+                    <p class="journal-desc">Kajian mendalam mengenai asimilasi budaya arsitektural antara konsep tata ruang suci Hindu dengan kebutuhan ruang ibadah (masjid) peninggalan Kerajaan Demak.</p>
+                </div>
+                <a href="https://scholar.google.co.id/scholar?q=jurnal+arsitektur+masjid+demak+akulturasi" target="_blank" class="journal-btn">
+                    Baca Artikel <i class='bx bx-link-external'></i>
+                </a>
+            </div>
+
+            <!-- Item 4 -->
+            <div class="journal-card" data-title="Kejayaan Sriwijaya sebagai Pusat Pendidikan Buddha">
+                <span class="journal-tag tag-buddha">Buddha</span>
+                <div>
+                    <div class="journal-source"><i class='bx bxs-file'></i> Jurnal Arkeologi</div>
+                    <h3 class="journal-title">Sriwijaya: Pusat Studi Agama Buddha Terbesar di Asia Tenggara Abad ke-7</h3>
+                    <p class="journal-desc">Membahas catatan pendeta I-Tsing dan temuan prasasti yang membuktikan bahwa Kerajaan Sriwijaya pernah menjadi kiblat pembelajaran agama Buddha sebelum ke Nalanda (India).</p>
+                </div>
+                <a href="https://scholar.google.co.id/scholar?q=jurnal+sriwijaya+pusat+agama+buddha" target="_blank" class="journal-btn">
+                    Baca Artikel <i class='bx bx-link-external'></i>
+                </a>
+            </div>
+
+            <!-- No Results message -->
+            <div class="no-results" id="noResults">
+                <i class='bx bx-folder-open' style="font-size: 50px; margin-bottom: 10px;"></i>
+                <p>Maaf, artikel atau jurnal tidak ditemukan.</p>
+            </div>
+
+        </div>
     </section>
 
-    <!-- SCRIPT NAVBAR -->
+    <!-- SCRIPT NAVBAR & SEARCH -->
     <script>
         const menuToggle = document.querySelector('.menu-toggle');
         const navLinks = document.querySelector('.nav-links');
         
         menuToggle.addEventListener('click', () => {
             navLinks.classList.toggle('active');
+        });
+
+        // Search Functionality
+        const searchInput = document.getElementById('searchInput');
+        const journalCards = document.querySelectorAll('.journal-card');
+        const noResults = document.getElementById('noResults');
+
+        searchInput.addEventListener('keyup', function(e) {
+            const term = e.target.value.toLowerCase();
+            let hasResults = false;
+
+            journalCards.forEach(card => {
+                const title = card.getAttribute('data-title').toLowerCase();
+                const desc = card.querySelector('.journal-desc').textContent.toLowerCase();
+                const tag = card.querySelector('.journal-tag').textContent.toLowerCase();
+                
+                if(title.includes(term) || desc.includes(term) || tag.includes(term)) {
+                    card.style.display = 'flex';
+                    hasResults = true;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+
+            if(!hasResults) {
+                noResults.style.display = 'block';
+            } else {
+                noResults.style.display = 'none';
+            }
         });
     </script>
 
